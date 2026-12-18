@@ -34,7 +34,8 @@ The generated demo history is anchored to 14 December 2026 to keep period filter
 - Inventory value = available stock × current cost price.
 - Average daily demand = product-store units in the loaded history ÷ 365. For live data, provide a full year or adapt the period to your sheet's coverage.
 - Reorder point = average daily demand × supplier lead time + five days of safety stock.
-- Target stock = average daily demand × (supplier lead time + 14 review days) + five days of safety stock.
+- Target stock = average daily demand × (supplier lead time + 14 review days) + five days of safety stock, rounded up, with a minimum of four units above the reorder point for active products.
+- Priority is Critical when stock is zero or below the reorder point. High, Medium and Low divide the remaining buffer into thirds, starting closest to the reorder point.
 - Suggested quantity = max(0, target stock − available stock). The calculation never places an order.
 - Store turnover is shown as a proxy: selected-period COGS ÷ current stock value. Average inventory history is not available, so this is not a true accounting turnover metric.
 - Out of stock is zero units; Critical is below calculated reorder point; Low Stock is below the sheet's reorder level; Slow Moving is near-zero daily demand with stock; Excess Stock is over 90 demand-days. Other lines are Healthy.
